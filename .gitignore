@@ -16,3 +16,9 @@ Thumbs.db
 
 # Node
 node_modules/
+
+# Verification screenshots / inbound images / local tooling — not source
+*.jpeg
+*.jpg
+*.png
+.claude/
