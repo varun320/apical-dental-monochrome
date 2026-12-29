@@ -214,7 +214,7 @@
             "elType": "widget",
             "widgetType": "text-editor",
             "settings": {
-              "editor": "<p>Four decades in prosthodontics, now focused on how robots can help at the lab bench. Apical delivers a surgical-grade on-site laboratory to every lab in the network &mdash; prescribed to fit the practice, monitored long after install.</p>",
+              "editor": "<p>Four decades in prosthodontics, now focused on how robots can help at the lab bench. Apical helps each lab in your network find the robot that fits, and what it can really do today.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -525,7 +525,7 @@
             "elType": "widget",
             "widgetType": "html",
             "settings": {
-              "html": "<div style=\"display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:24px\" class=\"ap-gate-grid\"><a href=\"/for-dsos\" style=\"display:block;padding:48px 40px;background:#FFFFFF;border:1px solid rgba(26,26,28,0.12);text-decoration:none;color:#1A1A1C;transition:transform .25s ease,border-color .25s ease\"><div style=\"font-family:Inter;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#B85C3C;margin-bottom:18px\">For dental professionals</div><div style=\"font-family:Fraunces;font-size:2.25rem;font-weight:300;line-height:1.08;letter-spacing:-1px;margin-bottom:18px\">Put a robot at every lab bench.</div><div style=\"font-family:Inter;font-size:15px;line-height:1.6;color:rgba(26,26,28,0.7);margin-bottom:28px\">Surgical-grade on-site lab, leased per robot. Built for DSO networks, independent practices, and robotic manufacturers piloting in clinic.</div><span style=\"font-family:Inter;font-size:14px;font-weight:500;letter-spacing:0.5px;border-bottom:1px solid #1A1A1C;padding-bottom:2px\">See the case &rarr;</span></a></div><style>.ap-gate-grid > a > div:nth-of-type(2){font-size:clamp(1.625rem,4vw + 0.5rem,2.25rem) !important}@media (max-width:900px){.ap-gate-grid{grid-template-columns:1fr !important;gap:18px !important}}@media (max-width:560px){.ap-gate-grid > a{padding:36px 26px !important}}.ap-gate-grid > a:hover{border-color:#B85C3C !important;transform:translateY(-4px)}</style>",
+              "html": "<div style=\"display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:24px\" class=\"ap-gate-grid\"><a href=\"/for-dsos\" style=\"display:block;padding:48px 40px;background:#FFFFFF;border:1px solid rgba(26,26,28,0.12);text-decoration:none;color:#1A1A1C;transition:transform .25s ease,border-color .25s ease\"><div style=\"font-family:Inter;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:#B85C3C;margin-bottom:18px\">For dental professionals</div><div style=\"font-family:Fraunces;font-size:2.25rem;font-weight:300;line-height:1.08;letter-spacing:-1px;margin-bottom:18px\">Put a robot at every lab bench.</div><div style=\"font-family:Inter;font-size:15px;line-height:1.6;color:rgba(26,26,28,0.7);margin-bottom:28px\">Dental lab robotics, leased per robot. Built for DSO networks, independent practices with a lab, and robotic manufacturers.</div><span style=\"font-family:Inter;font-size:14px;font-weight:500;letter-spacing:0.5px;border-bottom:1px solid #1A1A1C;padding-bottom:2px\">See the case &rarr;</span></a></div><style>.ap-gate-grid > a > div:nth-of-type(2){font-size:clamp(1.625rem,4vw + 0.5rem,2.25rem) !important}@media (max-width:900px){.ap-gate-grid{grid-template-columns:1fr !important;gap:18px !important}}@media (max-width:560px){.ap-gate-grid > a{padding:36px 26px !important}}.ap-gate-grid > a:hover{border-color:#B85C3C !important;transform:translateY(-4px)}</style>",
               "_animation": "fadeInUp",
               "_animation_delay": 240
             }
@@ -626,7 +626,7 @@
             "elType": "widget",
             "widgetType": "text-editor",
             "settings": {
-              "editor": "<p style=\"text-align:center;margin:0;font-family:Fraunces;font-size:1.35rem;font-weight:400;letter-spacing:-0.5px;line-height:1.4;color:rgba(26,26,28,0.7)\">Multi-site DSO networks &nbsp;·&nbsp; Implant-forward groups &nbsp;·&nbsp; In-house prosthodontic labs &nbsp;·&nbsp; Specialty referral hubs &nbsp;·&nbsp; High-volume Medicaid practices</p>",
+              "editor": "<p style=\"text-align:center;margin:0;font-family:Fraunces;font-size:1.35rem;font-weight:400;letter-spacing:-0.5px;line-height:1.4;color:rgba(26,26,28,0.7)\">Multi-site DSO networks &nbsp;·&nbsp; In-house prosthodontic labs &nbsp;·&nbsp; Independent practices with a lab &nbsp;·&nbsp; High-volume Medicaid practices</p>",
               "_animation": "fadeIn",
               "_animation_delay": 150
             }
@@ -974,7 +974,7 @@
             "elType": "widget",
             "widgetType": "text-editor",
             "settings": {
-              "editor": "<p style=\"max-width:640px;margin:0 auto;text-align:center\">Four decades of craft, scaled across the multi-site lab systems Ted has run in-house. Every lab in your network becomes a specialty lab &mdash; no new hires, no referrals out, no manufacturer affiliation tilting the prescription.</p>",
+              "editor": "<p style=\"max-width:640px;margin:0 auto;text-align:center\">Four decades of craft, and a clear answer for each lab in your network: which jobs a robot could help with, and which ones aren&rsquo;t proven yet. No manufacturer affiliation tilts the recommendation.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -1177,7 +1177,7 @@
             "elType": "widget",
             "widgetType": "text-editor",
             "settings": {
-              "editor": "<p>Short clips from the bench &mdash; a robot arm gripping a lab instrument, a denture finished on the cast, what&rsquo;s working in the lab in 90 seconds. No selling. No noise. Unsubscribe in one click.</p>",
+              "editor": "<p>Short clips on dental lab work and robotics: finished appliances, lab tools, and what&rsquo;s real today, in 90 seconds. No selling. No noise. Unsubscribe in one click.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -1475,7 +1475,7 @@
             "elType": "widget",
             "widgetType": "text-editor",
             "settings": {
-              "editor": "<p style=\"max-width:540px\">A 30-minute demo with your clinical director and CFO. We bring the simulator, the case math, and a deployment plan for your network.</p><p style=\"max-width:540px;margin-top:18px;font-size:14px;color:rgba(243,238,229,0.65);letter-spacing:0.3px\"><strong style=\"color:#F3EEE5;font-weight:600\">Leases start at $3,667/mo.</strong> Final price varies by the functions you configure. Consumables billed separately. No manufacturer kickbacks &mdash; the prescription stays independent.</p>",
+              "editor": "<p style=\"max-width:540px\">A 30-minute demo with your lab lead and whoever signs off on budget. We go over your labs, the jobs you want help with and what fits.</p><p style=\"max-width:540px;margin-top:18px;font-size:14px;color:rgba(243,238,229,0.65);letter-spacing:0.3px\"><strong style=\"color:#F3EEE5;font-weight:600\">Leases start at $3,667/mo.</strong> Final price varies by the functions you configure. Consumables billed separately. No manufacturer kickbacks &mdash; the prescription stays independent.</p>",
               "typography_typography": "custom",
               "typography_font_family": "Inter",
               "typography_font_size": {
@@ -1500,7 +1500,7 @@
             "elType": "widget",
             "widgetType": "html",
             "settings": {
-              "html": "<form class=\"ap-demo-form\" action=\"/wp-admin/admin-ajax.php?action=apical_demo_request\" method=\"post\"><div class=\"ap-demo-row\"><label><span>Name</span><input name=\"name\" type=\"text\" required></label><label><span>Practice / DSO</span><input name=\"practice\" type=\"text\" required></label></div><div class=\"ap-demo-row\"><label><span>Work email</span><input name=\"email\" type=\"email\" required></label><label><span>Robots in scope</span><input name=\"robots\" type=\"number\" min=\"1\" placeholder=\"e.g. 3\"></label></div><label class=\"ap-demo-full\"><span>What would you like the demo to cover?</span><textarea name=\"message\" rows=\"3\" placeholder=\"Case mix, referral leakage, network goals…\"></textarea></label><button type=\"submit\">Request demo &rarr;</button></form><style>.ap-demo-form{max-width:620px;display:grid;gap:18px;font-family:Inter;color:#F3EEE5}.ap-demo-form .ap-demo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ap-demo-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:rgba(243,238,229,0.55)}.ap-demo-form input,.ap-demo-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(243,238,229,0.3);color:#F3EEE5;font-family:Inter;font-size:15px;padding:10px 0;letter-spacing:0;text-transform:none;font-weight:400}.ap-demo-form input:focus,.ap-demo-form textarea:focus{outline:none;border-bottom-color:#B85C3C}.ap-demo-form textarea{resize:vertical;min-height:80px}.ap-demo-form button{justify-self:start;margin-top:4px;background:#B85C3C;color:#F3EEE5;border:0;padding:18px 30px;font-family:Inter;font-size:15px;font-weight:500;letter-spacing:0.5px;cursor:pointer;transition:background .2s ease,color .2s ease}.ap-demo-form button:hover{background:#F3EEE5;color:#1A1A1C}@media(max-width:640px){.ap-demo-form .ap-demo-row{grid-template-columns:1fr}}</style>",
+              "html": "<form class=\"ap-demo-form\" action=\"/wp-admin/admin-ajax.php?action=apical_demo_request\" method=\"post\"><div class=\"ap-demo-row\"><label><span>Name</span><input name=\"name\" type=\"text\" required></label><label><span>Practice / DSO</span><input name=\"practice\" type=\"text\" required></label></div><div class=\"ap-demo-row\"><label><span>Work email</span><input name=\"email\" type=\"email\" required></label><label><span>Robots in scope</span><input name=\"robots\" type=\"number\" min=\"1\" placeholder=\"e.g. 3\"></label></div><label class=\"ap-demo-full\"><span>What would you like the demo to cover?</span><textarea name=\"message\" rows=\"3\" placeholder=\"e.g. finishing, sterilization, tray handling\"></textarea></label><button type=\"submit\">Request demo &rarr;</button></form><style>.ap-demo-form{max-width:620px;display:grid;gap:18px;font-family:Inter;color:#F3EEE5}.ap-demo-form .ap-demo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ap-demo-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;color:rgba(243,238,229,0.55)}.ap-demo-form input,.ap-demo-form textarea{background:transparent;border:0;border-bottom:1px solid rgba(243,238,229,0.3);color:#F3EEE5;font-family:Inter;font-size:15px;padding:10px 0;letter-spacing:0;text-transform:none;font-weight:400}.ap-demo-form input:focus,.ap-demo-form textarea:focus{outline:none;border-bottom-color:#B85C3C}.ap-demo-form textarea{resize:vertical;min-height:80px}.ap-demo-form button{justify-self:start;margin-top:4px;background:#B85C3C;color:#F3EEE5;border:0;padding:18px 30px;font-family:Inter;font-size:15px;font-weight:500;letter-spacing:0.5px;cursor:pointer;transition:background .2s ease,color .2s ease}.ap-demo-form button:hover{background:#F3EEE5;color:#1A1A1C}@media(max-width:640px){.ap-demo-form .ap-demo-row{grid-template-columns:1fr}}</style>",
               "_animation": "fadeInUp",
               "_animation_delay": 360
             }

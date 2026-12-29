@@ -131,9 +131,9 @@ const hero = {
     elements: [
       styles,
       heading('heyebrow', 'METHODOLOGY · HOW WE EARN A YES', 'ap-eyebrow', { h:'h6' }),
-      heading('hh1', 'We prescribe before we ship. Then we supervise after.', 'ap-h1', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('hsub', '<p>Three principles that decide whether a humanoid robot belongs in your practice — and the framework that keeps the recommendation honest before there is a single live case to point at.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } }),
-      text('hnav', '<p><a href="#case01">Independence</a><a href="#case02">The lab</a><a href="#case03">The pilot</a></p>', 'ap-anchor-nav', { set:{ _animation:'fadeInUp', _animation_delay:360 } })
+      heading('hh1', 'We diagnose before you buy. And we tell you what isn&rsquo;t proven.', 'ap-h1', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
+      text('hsub', '<p>How we decide whether a robot belongs at your lab bench, and what keeps that recommendation honest.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } }),
+      text('hnav', '<p><a href="#case01">Independence</a><a href="#case02">Experience</a><a href="#case03">How we rate</a><a href="#authority">Your consult</a><a href="#faq">FAQ</a></p>', 'ap-anchor-nav', { set:{ _animation:'fadeInUp', _animation_delay:360 } })
     ]
   }]
 };
@@ -164,7 +164,7 @@ const caseSection = ({i, anchor, icon, brand, locations, stat, statSuffix, statC
       // italic h2 narrative anchor
       heading('case'+i+'h2', h2, 'ap-h2-italic', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:260 } }),
       // metrics strip (3 columns)
-      text('case'+i+'met', `<p>${metrics.map(m=>`<span><strong>${m.k}</strong><em>${m.v}</em></span>`).join('')}</p>`, 'ap-metrics', { set:{ _animation:'fadeInUp', _animation_delay:340 } }),
+      ...(metrics.length ? [text('case'+i+'met', `<p>${metrics.map(m=>`<span><strong>${m.k}</strong><em>${m.v}</em></span>`).join('')}</p>`, 'ap-metrics', { set:{ _animation:'fadeInUp', _animation_delay:340 } })] : []),
       // body paragraph
       text('case'+i+'b', `<p>${body}</p>`, 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:420 } })
     ]
@@ -173,41 +173,37 @@ const caseSection = ({i, anchor, icon, brand, locations, stat, statSuffix, statC
 
 const case1 = caseSection({
   i:1, anchor:'case01', icon:'network',
-  brand:'Independence', locations:'The prescription, kept honest',
+  brand:'Independence', locations:'The recommendation, kept honest',
   stat:'$0', statSuffix:'', statCap:'Compensation accepted from any robotic manufacturer or distributor',
-  h2:'The right robot for a practice isn’t always the most capable one. Independence is what keeps the call honest.',
+  h2:'The right robot for a lab isn’t always the most capable one. Independence is what keeps the call honest.',
   metrics:[
     { k:'Platforms tracked', v:'Global market' },
     { k:'Compensation accepted', v:'None' },
     { k:'Filter', v:'Fit, not capability' }
   ],
-  body:'A general-practice chair does not need a research-lab humanoid. A specialty surgery suite does not need a consumer-grade arm. Apical evaluates the global humanoid-robotics market every quarter and prescribes the platform that fits the practice — not the platform with the loudest demo reel. Manufacturers do not pay us to recommend them. Practices pay us to recommend the right one.'
+  body:'A one-bench lab and a multi-site production lab don’t need the same robot. We recommend what fits your space, your products and the jobs you need done, not the platform with the loudest demo reel. Manufacturers do not pay us to recommend them.'
 });
 
 const case2 = caseSection({
   i:2, anchor:'case02', icon:'bolt',
-  brand:'The lab', locations:'Four decades on the bench',
-  stat:'1981', statSuffix:'', statCap:'First implant placed by the lab Apical is built around',
-  h2:'Every recommendation is benchmarked against the lab Dr. Lewis has run since 1981.',
+  brand:'Experience', locations:'Four decades in prosthodontics',
+  stat:'40+', statSuffix:'', statCap:'Years in prosthodontics',
+  h2:'Four decades in prosthodontics',
   metrics:[
-    { k:'Operator', v:'Practising dentist' },
-    { k:'Lab systems', v:'Multi-site replication-ready' },
-    { k:'Training data', v:'In-house, not licensed' }
+    { k:'Background', v:'Prosthodontics' },
+    { k:'Focus', v:'Dental lab bench work' },
+    { k:'Adapters', v:'Designed by Dr. Lewis' }
   ],
-  body:'Apical’s prescription model is built around the lab Dr. Ted Lewis has run since 1981 — the same lab systems replicated across the multi-office DSO he trains. Before any humanoid platform is recommended to a partner practice, it is exercised in that lab against a known clinical baseline. The bench is the benchmark, not the marketing copy.'
+  body:'Dr. Ted Lewis, DMD, has spent more than four decades in prosthodontics. He also designs adapters that let robot hands grip real lab tools, because robot hands can’t hold dental lab instruments the way a technician does.'
 });
 
 const case3 = caseSection({
   i:3, anchor:'case03', icon:'growth', last:true,
-  brand:'The pilot', locations:'Single chair, board-cert supervision',
-  stat:'1:1', statSuffix:'', statCap:'Robot to supervising specialist · always · no autonomous mode',
-  h2:'Every chair gets a board-certified specialist on the loop. There is no unsupervised mode, and never will be.',
-  metrics:[
-    { k:'Robot autonomy', v:'None' },
-    { k:'Supervisor', v:'Board-cert · live' },
-    { k:'Takeover', v:'Single-button' }
-  ],
-  body:'The pilot pattern is the same in every practice. Apical goes into a single chair. A board-certified periodontist or oral surgeon supervises every case in real time. The practice’s own clinicians shadow until they’re cleared by the supervisor — at the supervisor’s pace, not the platform’s. Apical never operates without licensed oversight. That is the product. That is the prescription.'
+  brand:'How we rate', locations:'Proven · Demonstrated · Not yet proven',
+  stat:'3', statSuffix:'', statCap:'Ratings, each with the evidence behind it',
+  h2:'Every skill gets an honest rating',
+  metrics:[],
+  body:'<strong>Proven:</strong> this robot setup has done this job repeatedly in real working conditions.<br/><strong>Demonstrated:</strong> it has been shown, but not yet proven in daily production.<br/><strong>Not yet proven:</strong> we haven’t seen good evidence yet, and we tell you so.'
 });
 
 // ── AUTHORITY · the people behind the prescription ─────────────────
@@ -226,10 +222,9 @@ const authoritySec = {
   elements:[{
     id: P+'authcol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:0} },
     elements:[
-      text('authk', '<p>WHO PRESCRIBES</p>', 'ap-auth-eye', { set:{ _animation:'fadeInUp' } }),
-      heading('authh', 'The prescription is signed by a clinician, not a salesperson.', 'ap-auth-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120, _margin:{unit:'px',top:'0',right:'0',bottom:'56',left:'0',isLinked:false} } }),
-      text('authc1', '<p class="role">FOUNDING CLINICIAN</p><h3 class="name">Dr. Ted Lewis<em>DMD · 44 years on the chair</em></h3><span class="since">First implant placed · 1981</span><p class="bio">Dr. Lewis has run the lab Apical is built around since 1981 — the same bench that has trained the multi-office DSO he leads today. Every humanoid platform Apical recommends is exercised in that lab against a known clinical baseline before any partner practice sees a demo. He signs every prescription personally and is on the loop for every flagship case.</p><p class="creds"><span><strong>Years on the chair</strong><em>44 · 1981 → present</em></span><span><strong>Lab systems</strong><em>Multi-office DSO replication</em></span><span><strong>Supervises</strong><em>Every flagship case · live</em></span><span><strong>Manufacturer comp</strong><em>None accepted · ever</em></span></p>', 'ap-auth-card', { set:{ _animation:'fadeInUp', _animation_delay:200, _margin:{unit:'px',top:'0',right:'0',bottom:'48',left:'0',isLinked:false} } }),
-      text('authc2', '<p class="role">SPECIALIST PANEL</p><h3 class="name">Board-certified periodontists &amp; oral surgeons<em>on every loop</em></h3><span class="since">No autonomous mode · no exceptions</span><p class="bio">A licensed specialist supervises every chair Apical deploys. Panel composition, coverage hours, and escalation paths are scoped to your case windows and documented in the partnership contract — not promised generically. The robot is the instrument. The specialist is the operator. The practice owns the patient relationship.</p><p class="creds"><span><strong>Autonomy</strong><em>None · single-button takeover</em></span><span><strong>Supervision</strong><em>Live · board-certified</em></span><span><strong>Clearance</strong><em>At the supervisor\'s pace</em></span><span><strong>Liability</strong><em>Platform on us · clinical on practice</em></span></p>', 'ap-auth-card', { set:{ _animation:'fadeInUp', _animation_delay:300 } })
+      text('authk', '<p>YOUR CONSULT</p>', 'ap-auth-eye', { set:{ _animation:'fadeInUp' } }),
+      heading('authh', 'Your consult is with a dentist, not a salesperson.', 'ap-auth-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120, _margin:{unit:'px',top:'0',right:'0',bottom:'56',left:'0',isLinked:false} } }),
+      text('authc1', "<p class=\"role\">FOUNDER</p><h3 class=\"name\">Dr. Ted Lewis<em>DMD · 40+ years in prosthodontics</em></h3><p class=\"bio\">Dr. Lewis runs the 20-minute recorded call in your BotAidRx&trade; assessment. He goes over your lab video with you, along with the jobs you want help with.</p><p class=\"creds\"><span><strong>Experience</strong><em>40+ years in prosthodontics</em></span><span><strong>Your consult</strong><em>20 minutes, recorded</em></span><span><strong>Manufacturer pay</strong><em>None accepted</em></span></p>", 'ap-auth-card', { set:{ _animation:'fadeInUp', _animation_delay:200 } })
     ]
   }]
 };
@@ -259,11 +254,11 @@ const faqSec = {
       {
         id: P+'faqwrap', elType:'widget', widgetType:'text-editor',
         settings: { _css_classes:'ap-faq', editor: [
-          `<details open><summary>Where are the case studies with real names and real numbers?</summary><div class="ans"><p>We don't publish fabricated case studies, and we won't show you a fake testimonial with a stock photo. <em>The flagship is being scoped now.</em> What we can show you on a call: the lab baseline Dr. Lewis runs against, the platforms currently under evaluation, the supervisor panel composition, and the exact per-case economic model we'd build for your geography.</p></div></details>`,
-          `<details><summary>Why a per-case fee instead of selling us the hardware?</summary><div class="ans"><p>Capex on robotic platforms transfers obsolescence risk to the practice. Per-case alignment keeps Apical on the hook for uptime, calibration, and platform refresh — and it keeps our incentive aligned with cases that actually run cleanly, not cases that get billed for showing up.</p></div></details>`,
-          `<details><summary>What happens if the platform we recommend gets eclipsed by a better one mid-contract?</summary><div class="ans"><p>That's why the contract renews annually. If a materially better platform clears our lab evaluation during your term, we re-prescribe at renewal at no transition cost to you. Hardware comes back to us. The supervisor panel stays with you.</p></div></details>`,
-          `<details><summary>Will the robot ever operate without a licensed clinician on the loop?</summary><div class="ans"><p>No. There is no autonomous mode and there will not be one. Every case is supervised live by a board-certified periodontist or oral surgeon. Single-button takeover is always armed. The day we change that is the day we stop calling ourselves Apical.</p></div></details>`,
-          `<details><summary>Who owns the clinical liability when something goes wrong?</summary><div class="ans"><p>Platform liability — hardware fault, software fault, calibration drift — sits with Apical. Clinical judgement liability sits with the supervising specialist and the practice, the same way it does with any operator-assisted instrument. The contract spells out exactly which failure mode lives where. We don't ship until both sides have signed off on that table.</p></div></details>`
+          "<details open><summary>Where are the case studies?</summary><div class=\"ans\"><p>We don&rsquo;t publish made-up case studies or stock-photo testimonials. What you get is a rating for each skill with the evidence behind it, including the skills that aren&rsquo;t proven yet.</p></div></details>",
+          "<details><summary>Why a lease instead of selling us the hardware?</summary><div class=\"ans\"><p>Robots are changing quickly. A lease that renews annually means you aren&rsquo;t tied to a machine you bought outright.</p></div></details>",
+          "<details><summary>What if a better robot comes out mid-contract?</summary><div class=\"ans\"><p>The contract renews annually, so that&rsquo;s the point to look again at what fits your lab.</p></div></details>",
+          "<details><summary>Do you advise on surgical or clinical robots?</summary><div class=\"ans\"><p>No. BotAidRx focuses on dental lab work. It does not advise on surgical or clinical robotics.</p></div></details>",
+          "<details><summary>Who is responsible for the finished appliance?</summary><div class=\"ans\"><p>Final responsibility for the appliance rests with the treating dentist, not Apical or the laboratory.</p></div></details>"
         ].join('') }
       }
     ]
@@ -284,10 +279,10 @@ const ctaSec = {
     id: P+'ctacol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:32} },
     elements: [
       heading('ctak', 'NEXT', 'ap-cta-eye', { h:'h6', set:{ _animation:'fadeInUp' } }),
-      heading('ctah', 'Run the math on your network.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('ctab', '<p>We build a case-by-case revenue model for your geography, payer mix, and chair count. Thirty minutes with your clinical director and CFO.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
+      heading('ctah', 'See what fits your lab.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
+      text('ctab', '<p>Start with a BotAidRx assessment, or book a 30-minute call with your lab lead and whoever signs off on budget.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
       { id: P+'ctabtn', elType:'widget', widgetType:'button',
-        settings:{ text:'Book a demo', link:{url:'mailto:info@apicaldental.ai?subject=Apical%20Dental%20demo'},
+        settings:{ text:'Book a demo', link:{url:'/#sec07cta'},
                    background_color:ACC, button_text_color:BONE, hover_background_color:BONE, hover_color:INK,
                    border_radius:{unit:'px',top:'0',right:'0',bottom:'0',left:'0',isLinked:true},
                    text_padding:{unit:'px',top:'20',right:'32',bottom:'20',left:'32',isLinked:false},
@@ -302,7 +297,7 @@ const ctaSec = {
 
 // also update hero anchor nav to surface new sections
 hero.elements[0].elements[4].settings.editor =
-  '<p><a href="#case01">Independence</a><a href="#case02">The lab</a><a href="#case03">The pilot</a><a href="#authority">Who signs</a><a href="#faq">FAQ</a></p>';
+  '<p><a href="#case01">Independence</a><a href="#case02">Experience</a><a href="#case03">How we rate</a><a href="#authority">Your consult</a><a href="#faq">FAQ</a></p>';
 
 // ── ASSEMBLE ────────────────────────────────────────────────────────
 const data = [nav, hero, case1, case2, case3, authoritySec, faqSec, ctaSec, footer];

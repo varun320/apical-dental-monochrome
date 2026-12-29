@@ -44,7 +44,7 @@
           "elType": "widget",
           "widgetType": "text-editor",
           "settings": {
-            "editor": "<p style=\"text-align:center;margin:0;font-family:Fraunces;font-size:1.35rem;font-weight:400;letter-spacing:-0.5px;line-height:1.4;color:rgba(26,26,28,0.7)\">Multi-site DSO networks &nbsp;·&nbsp; Implant-forward groups &nbsp;·&nbsp; In-house prosthodontic labs &nbsp;·&nbsp; Specialty referral hubs &nbsp;·&nbsp; High-volume Medicaid practices</p>",
+            "editor": "<p style=\"text-align:center;margin:0;font-family:Fraunces;font-size:1.35rem;font-weight:400;letter-spacing:-0.5px;line-height:1.4;color:rgba(26,26,28,0.7)\">Multi-site DSO networks &nbsp;·&nbsp; In-house prosthodontic labs &nbsp;·&nbsp; Independent practices with a lab &nbsp;·&nbsp; High-volume Medicaid practices</p>",
             "_animation": "fadeIn",
             "_animation_delay": 150
           }

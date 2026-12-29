@@ -114,7 +114,7 @@ const hero = {
       styles,
       heading('heyebrow', 'PARTNER WITH US · ONE BUSINESS DAY', 'ap-eyebrow', { h:'h6' }),
       heading('hh1', 'Three ways to start working with Apical.', 'ap-h1-italic', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('hsub', '<p>Pick the path that matches you below. Each one routes to a dedicated intake so the first reply is from the right person on the team. Or skip the cards and email us directly &mdash; we reply within one business day, most of the time within the hour.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } })
+      text('hsub', '<p>Pick the path that matches you below. Each one routes to a dedicated intake so the first reply is from the right person on the team. Or skip the cards and email us directly &mdash; we reply within one business day.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } })
     ]
   }]
 };
@@ -166,30 +166,30 @@ const pathsSec = {
   },
   elements:[ pathCol(1, 'net',   'FOR DSO NETWORKS',
               'DSO networks &amp; group practices',
-              'You run multiple chairs across multiple locations. You&rsquo;re looking for the on-site lab that flagships in one chair, proves the math, then rolls across the network.',
+              'You run labs across several locations. You want to start with one, see the results, then decide about the rest.',
               [
-                'Flagship → cluster → network rollout',
-                '$3,667 / chair / month lease, consumables separate',
-                'Custom revenue model in five business days'
+                'One lab → a few labs → the network',
+                'Leases start at $3,667/mo per robot, consumables separate',
+                'BotAidRx&trade; assessment for the first lab'
               ],
               'Start DSO conversation',
               'Apical Dental — DSO partnership intake'),
               pathCol(2, 'tooth', 'FOR INDIVIDUAL PRACTITIONERS',
-              'Independent &amp; specialty practices',
-              'You&rsquo;re the practising dentist deciding for your own practice. You want the on-site lab inside your operatory, prescribed to your case mix, with the supervisor panel matched to your chair&rsquo;s case windows.',
+              'Independent practices with a lab',
+              'You&rsquo;re the dentist deciding for your own practice, and you have an in-house lab. You want to know what a robot could do at your bench before you spend anything on hardware.',
               [
-                'Single-chair deployment with on-site Apical support',
-                'Lease structure, no hardware capex on the practice',
+                'Starts with a BotAidRx Lab Assessment, $750',
+                'A lease, not a hardware purchase',
                 'Annual renewal · walk away if it doesn&rsquo;t fit'
               ],
               'Start practice conversation',
               'Apical Dental — independent practice intake'),
               pathCol(3, 'bot',   'FOR ROBOTICS COMPANIES',
               'Robotic manufacturers &amp; platforms',
-              'You build the hardware. We prescribe and supervise platforms inside dental practices &mdash; independent of any single manufacturer. Reach out about clinical validation, supervised deployments, or co-development.',
+              'You build the hardware. We help dental labs choose the robot that fits, independent of any single manufacturer. Reach out about dental lab use or co-development.',
               [
-                'Manufacturer-agnostic prescriber',
-                'Clinical validation &amp; supervised deployment',
+                'Independent of every manufacturer',
+                'Dental lab work only',
                 'Co-development conversations on a case-by-case basis'
               ],
               'Start robotics conversation',
@@ -207,7 +207,7 @@ const primCard = {
     text('prim', `<p><span class="icon">${ICONS.mail}</span></p>`
       + `<p class="kicker">Email — the fastest path</p>`
       + `<p class="addr"><a href="mailto:info@apicaldental.ai">info@apicaldental.ai</a></p>`
-      + `<p class="copy">For partnership inquiries, clinical questions, press, or anything else. Include your DSO name, location count, and how soon you want a flagship chair on site. A real human replies — most of the time within the hour.</p>`
+      + `<p class="copy">For partnership inquiries, lab questions, press, or anything else. Include your practice or DSO name, how many labs you have and when you&rsquo;d like to start. A real human replies.</p>`
       , 'ap-prim', { set:{ _animation:'fadeInUp', _animation_delay:120 } })
   ]
 };
@@ -225,8 +225,8 @@ const metaCol = {
              padding:{unit:'px',top:'0',right:'0',bottom:'0',left:'12',isLinked:false},
              padding_tablet:{unit:'px',top:'24',right:'0',bottom:'0',left:'0',isLinked:false} },
   elements:[
-    metaCard(1, 'cal',  'Book a demo', '30 minutes with your clinical director & CFO.',
-             '<a href="mailto:info@apicaldental.ai?subject=Apical%20Dental%20demo">info@apicaldental.ai — Subject: demo</a> · We bring the simulator, the case-by-case economics for your network size, and a provisional deployment plan.'),
+    metaCard(1, 'cal',  'Book a demo', '30 minutes with your lab lead and whoever signs off on budget.',
+             '<a href="/#sec07cta">Book a demo</a> · We go over your lab, the jobs you want help with and what a BotAidRx assessment would cover.'),
     metaCard(2, 'pin',  'Location',     'Indiana, United States.',
              'Apical Dental is based in Indiana, alongside Dr. Lewis’s practice. On-site visits arranged by appointment after an initial consult. Mailing address shared on request.'),
     metaCard(3, 'clock','Response time','One business day, usually faster.',
@@ -261,10 +261,10 @@ const ctaSec = {
     id: P+'ctacol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:32} },
     elements:[
       heading('ctak', 'STILL DECIDING?', 'ap-cta-eye', { h:'h6', set:{ _animation:'fadeInUp' } }),
-      heading('ctah', 'See it run on your scan first.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('ctab', '<p>Send an anonymised CBCT/STL pair before the call. We plan a case on the live platform and walk through trajectory, clearance, and surgical sequence — so the demo answers your specific clinical question.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
+      heading('ctah', 'Start with a BotAidRx assessment.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
+      text('ctab', '<p>Tell us the three bench jobs you most want help with. We&rsquo;ll look at your lab on a short walk-through video and tell you what&rsquo;s real today.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
       { id: P+'ctabtn', elType:'widget', widgetType:'button',
-        settings:{ text:'Send a scan', link:{url:'mailto:info@apicaldental.ai?subject=Apical%20Dental%20scan%20review'},
+        settings:{ text:'Start your BotAidRx assessment', link:{url:'/#sec07cta'},
                    background_color:ACC, button_text_color:BONE, hover_background_color:BONE, hover_color:INK,
                    border_radius:{unit:'px',top:'0',right:'0',bottom:'0',left:'0',isLinked:true},
                    text_padding:{unit:'px',top:'20',right:'32',bottom:'20',left:'32',isLinked:false},
