@@ -1,0 +1,65 @@
+{
+  "id": "sec04steps",
+  "elType": "section",
+  "isInner": false,
+  "settings": {
+    "layout": "boxed",
+    "content_width": {
+      "unit": "px",
+      "size": 1320
+    },
+    "gap": "extended",
+    "padding": {
+      "unit": "px",
+      "top": "140",
+      "right": "40",
+      "bottom": "70",
+      "left": "40",
+      "isLinked": false
+    },
+    "padding_tablet": {
+      "unit": "px",
+      "top": "98",
+      "right": "32",
+      "bottom": "49",
+      "left": "32",
+      "isLinked": false
+    },
+    "padding_mobile": {
+      "unit": "px",
+      "top": "70",
+      "right": "22",
+      "bottom": "35",
+      "left": "22",
+      "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F3EEE5"
+  },
+  "elements": [
+    {
+      "id": "col04a",
+      "elType": "column",
+      "settings": {
+        "_column_size": 100,
+        "_inline_size_tablet": 100,
+        "space_between_widgets": {
+          "unit": "px",
+          "size": 28
+        }
+      },
+      "elements": [
+        {
+          "id": "w04a01",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<style>.ap-three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-family:Inter;border-top:1px solid rgba(26,26,28,0.18)}.ap-three .it{padding:36px 40px 8px 0}.ap-three .it+.it{padding-left:40px;border-left:1px solid rgba(26,26,28,0.14)}.ap-three .k{font-size:11px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#B85C3C;margin:0 0 16px}.ap-three .t{font-family:Fraunces;font-size:1.7rem;font-weight:300;line-height:1.15;letter-spacing:-.5px;color:#1A1A1C;margin:0 0 14px}.ap-three .b{font-size:1.0625rem;line-height:1.65;color:rgba(26,26,28,0.85);margin:0}@media(max-width:900px){.ap-three{grid-template-columns:1fr}.ap-three .it,.ap-three .it+.it{padding:28px 0;border-left:none;border-bottom:1px solid rgba(26,26,28,0.14)}}</style><div class=\"ap-three\"><div class=\"it\"><p class=\"k\">Step 1</p><p class=\"b\">Fill out a short form and send a video walk-through of your lab. Before you film, turn over prescription slips and case paperwork, close computer screens, and keep labeled patient models out of frame.</p></div><div class=\"it\"><p class=\"k\">Step 2</p><p class=\"b\">Talk with Dr. Lewis. Once he has seen your space and equipment, he&rsquo;ll give you a realistic timeline.</p></div><div class=\"it\"><p class=\"k\">Step 3</p><p class=\"b\">Receive a written report that shows where a robot fits in your lab and rates each skill.</p></div></div>",
+            "_animation": "fadeInUp",
+            "_animation_delay": 200
+          }
+        }
+      ]
+    }
+  ]
+}

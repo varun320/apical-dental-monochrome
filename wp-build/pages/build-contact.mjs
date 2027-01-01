@@ -97,185 +97,27 @@ const CSS = `
 
 const styles = text('styles', `<style>${CSS}</style>`, '');
 
-// ── HERO ────────────────────────────────────────────────────────────
-const hero = {
-  id: P+'hero', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'200',right:'40',bottom:'80', left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'160',right:'32',bottom:'60', left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'120',right:'22',bottom:'48', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE, css_classes:'ap-contact'
-  },
-  elements: [{
-    id: P+'hcol', elType:'column',
-    settings: { _column_size:100, space_between_widgets:{unit:'px',size:24} },
-    elements: [
-      styles,
-      heading('heyebrow', 'PARTNER WITH US · ONE BUSINESS DAY', 'ap-eyebrow', { h:'h6' }),
-      heading('hh1', 'Three ways to start working with Apical.', 'ap-h1-italic', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('hsub', '<p>Pick the path that matches you below. Each one routes to a dedicated intake so the first reply is from the right person on the team. Or skip the cards and email us directly &mdash; we reply within one business day.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } })
-    ]
-  }]
-};
-
-// ── THREE PATHS · segmented intake (DSO / practitioner / robotics) ──
-const pathCol = (i, icon, kicker, h, body, bullets, ctaLabel, mailSubject) => ({
-  id: P+'pathcol'+i, elType:'column',
-  settings:{ _column_size: 33, _inline_size_tablet: 100, _inline_size_mobile: 100 },
-  elements:[
-    text('path'+i,
-      `<p><span class="icon">${ICONS[icon]}</span></p>`
-      + `<p class="kicker">${kicker}</p>`
-      + `<h4>${h}</h4>`
-      + `<p class="body">${body}</p>`
-      + `<ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
-      + `<p class="cta"><a href="mailto:info@apicaldental.ai?subject=${encodeURIComponent(mailSubject)}">${ctaLabel} &rarr;</a></p>`
-      ,
-      'ap-path', { set:{ _animation:'fadeInUp', _animation_delay: 120 + 100*i } })
-  ]
+// ── layout helpers ──────────────────────────────────────────────────
+const pad = (t, b) => ({
+  padding:        {unit:'px',top:String(t),right:'40',bottom:String(b),left:'40',isLinked:false},
+  padding_tablet: {unit:'px',top:String(Math.round(t*.72)),right:'32',bottom:String(Math.round(b*.72)),left:'32',isLinked:false},
+  padding_mobile: {unit:'px',top:String(Math.round(t*.52)),right:'22',bottom:String(Math.round(b*.52)),left:'22',isLinked:false} });
+const section = (id, bg, t, b, widgets, extra = {}) => ({
+  id: P+id, elType:'section', isInner:false,
+  settings: { layout:'boxed', content_width:{unit:'px',size:1320}, ...pad(t,b), background_background:'classic', background_color:bg, css_classes:'ap-contact', ...extra },
+  elements: [{ id: P+id+'col', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:24} }, elements: widgets }]
 });
+const RULE = { border_border:'solid', border_width:{unit:'px',top:'1',right:'0',bottom:'0',left:'0',isLinked:false}, border_color:'rgba(26,26,28,0.12)' };
 
-const pathsIntroSec = {
-  id: P+'pathsintro', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'40', right:'40',bottom:'24',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'32', right:'32',bottom:'20',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'24', right:'22',bottom:'16',left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE, css_classes:'ap-contact'
-  },
-  elements:[{
-    id: P+'pathintrocol', elType:'column',
-    settings:{ _column_size:100, space_between_widgets:{unit:'px',size:18} },
-    elements:[
-      text('pathseye', '<p>SEGMENTED INTAKE</p>', 'ap-paths-eye', { set:{ _animation:'fadeInUp' } }),
-      heading('pathsh', 'Pick the path that matches you.', 'ap-paths-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:80 } })
-    ]
-  }]
-};
+// ── CONTACT ─────────────────────────────────────────────────────────
+// [EMAIL TO BE CONFIRMED] is a draft marker: do not publish until the address is confirmed.
+const hero = section('hero', BONE, 200, 200, [
+  styles,
+  heading('hh1', 'Ask about your dental lab', 'ap-h1-italic', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
+  text('hsub', '<p>Tell us about your lab and the jobs you&rsquo;d like help with by sending an email to [EMAIL TO BE CONFIRMED] with the subject BotAidRx lab inquiry, or use the <a href="/#sec07cta">inquiry form on the homepage</a>. Please don&rsquo;t include patient names or details.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
+  text('hsub2', '<p>BotAidRx lab assessments are $750 per case. Dr. Ted Lewis, DMD, and Apical Dental are based in Indiana.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:320 } })
+]);
 
-const pathsSec = {
-  id: P+'paths', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320}, gap:'extended', structure:'33',
-    padding:        {unit:'px',top:'8',  right:'40',bottom:'120',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'8',  right:'32',bottom:'90', left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'8',  right:'22',bottom:'64', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE, css_classes:'ap-contact'
-  },
-  elements:[ pathCol(1, 'net',   'FOR DSO NETWORKS',
-              'DSO networks &amp; group practices',
-              'You run labs across several locations. You want to start with one, see the results, then decide about the rest.',
-              [
-                'One lab → a few labs → the network',
-                'Leases start at $3,667/mo per robot, consumables separate',
-                'BotAidRx&trade; assessment for the first lab'
-              ],
-              'Start DSO conversation',
-              'Apical Dental — DSO partnership intake'),
-              pathCol(2, 'tooth', 'FOR INDIVIDUAL PRACTITIONERS',
-              'Independent practices with a lab',
-              'You&rsquo;re the dentist deciding for your own practice, and you have an in-house lab. You want to know what a robot could do at your bench before you spend anything on hardware.',
-              [
-                'Starts with a BotAidRx Lab Assessment, $750',
-                'A lease, not a hardware purchase',
-                'Annual renewal · walk away if it doesn&rsquo;t fit'
-              ],
-              'Start practice conversation',
-              'Apical Dental — independent practice intake'),
-              pathCol(3, 'bot',   'FOR ROBOTICS COMPANIES',
-              'Robotic manufacturers &amp; platforms',
-              'You build the hardware. We help dental labs choose the robot that fits, independent of any single manufacturer. Reach out about dental lab use or co-development.',
-              [
-                'Independent of every manufacturer',
-                'Dental lab work only',
-                'Co-development conversations on a case-by-case basis'
-              ],
-              'Start robotics conversation',
-              'Apical Dental — robotics manufacturer intake')
-  ]
-};
-
-// ── ASYMMETRIC CARDS GRID ───────────────────────────────────────────
-const primCard = {
-  id: P+'primcol', elType:'column',
-  settings:{ _column_size:60, _inline_size_tablet:100,
-             padding:{unit:'px',top:'0',right:'12',bottom:'0',left:'0',isLinked:false},
-             padding_tablet:{unit:'px',top:'0',right:'0',bottom:'0',left:'0',isLinked:true} },
-  elements:[
-    text('prim', `<p><span class="icon">${ICONS.mail}</span></p>`
-      + `<p class="kicker">Email — the fastest path</p>`
-      + `<p class="addr"><a href="mailto:info@apicaldental.ai">info@apicaldental.ai</a></p>`
-      + `<p class="copy">For partnership inquiries, lab questions, press, or anything else. Include your practice or DSO name, how many labs you have and when you&rsquo;d like to start. A real human replies.</p>`
-      , 'ap-prim', { set:{ _animation:'fadeInUp', _animation_delay:120 } })
-  ]
-};
-
-const metaCard = (i, icon, kicker, h, ml) =>
-  text('meta'+i,
-    `<p class="row">${ICONS[icon]}<span>${kicker}</span></p>`
-    + `<h4>${h}</h4>`
-    + `<p class="ml">${ml}</p>`,
-    'ap-meta', { set:{ _animation:'fadeInUp', _animation_delay: 200 + 80*i } });
-
-const metaCol = {
-  id: P+'metacol', elType:'column',
-  settings:{ _column_size:40, _inline_size_tablet:100, space_between_widgets:{unit:'px',size:18},
-             padding:{unit:'px',top:'0',right:'0',bottom:'0',left:'12',isLinked:false},
-             padding_tablet:{unit:'px',top:'24',right:'0',bottom:'0',left:'0',isLinked:false} },
-  elements:[
-    metaCard(1, 'cal',  'Book a demo', '30 minutes with your lab lead and whoever signs off on budget.',
-             '<a href="/#sec07cta">Book a demo</a> · We go over your lab, the jobs you want help with and what a BotAidRx assessment would cover.'),
-    metaCard(2, 'pin',  'Location',     'Indiana, United States.',
-             'Apical Dental is based in Indiana, alongside Dr. Lewis’s practice. On-site visits arranged by appointment after an initial consult. Mailing address shared on request.'),
-    metaCard(3, 'clock','Response time','One business day, usually faster.',
-             'Inbox monitored 09:00 – 19:00 ET, Mon – Fri. Off-hours queries handled by an on-call partner. Partnership documents are drafted on the practice’s timeline, not a marketing one.')
-  ]
-};
-
-const cardsSec = {
-  id: P+'cards', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320}, gap:'no',
-    padding:        {unit:'px',top:'40',right:'40',bottom:'160',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'32',right:'32',bottom:'110',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'24',right:'22',bottom:'80', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE,
-    structure:'64', css_classes:'ap-contact'
-  },
-  elements:[ primCard, metaCol ]
-};
-
-// ── CTA ─────────────────────────────────────────────────────────────
-const ctaSec = {
-  id: P+'cta', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'180',right:'40',bottom:'180',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'130',right:'32',bottom:'130',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'96', right:'22',bottom:'96', left:'22',isLinked:false},
-    background_background:'classic', background_color: INK, css_classes:'ap-contact'
-  },
-  elements:[{
-    id: P+'ctacol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:32} },
-    elements:[
-      heading('ctak', 'STILL DECIDING?', 'ap-cta-eye', { h:'h6', set:{ _animation:'fadeInUp' } }),
-      heading('ctah', 'Start with a BotAidRx assessment.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('ctab', '<p>Tell us the three bench jobs you most want help with. We&rsquo;ll look at your lab on a short walk-through video and tell you what&rsquo;s real today.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
-      { id: P+'ctabtn', elType:'widget', widgetType:'button',
-        settings:{ text:'Start your BotAidRx assessment', link:{url:'/#sec07cta'},
-                   background_color:ACC, button_text_color:BONE, hover_background_color:BONE, hover_color:INK,
-                   border_radius:{unit:'px',top:'0',right:'0',bottom:'0',left:'0',isLinked:true},
-                   text_padding:{unit:'px',top:'20',right:'32',bottom:'20',left:'32',isLinked:false},
-                   selected_icon:{value:'fas fa-arrow-right',library:'fa-solid'}, icon_align:'right',
-                   _animation:'fadeInUp', _animation_delay:360 } }
-    ]
-  }]
-};
-
-// footer imported from sections/08-footer.json (shared cross-page primitive)
-
-const data = [nav, hero, pathsIntroSec, pathsSec, cardsSec, ctaSec, footer];
+const data = [nav, hero, footer];
 writeFileSync(resolve(here, 'contact.json'), JSON.stringify(data));
 console.log('contact →', JSON.stringify(data).length, 'bytes');

@@ -114,192 +114,32 @@ const CSS = `
 
 const styles = text('stylesV2', `<style>${CSS}</style>`, '');
 
-// ── HERO ────────────────────────────────────────────────────────────
-const hero = {
-  id: P+'hero', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'200',right:'40',bottom:'110',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'160',right:'32',bottom:'80', left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'120',right:'22',bottom:'60', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE,
-    css_classes: 'ap-proof'
-  },
-  elements: [{
-    id: P+'hcol', elType:'column',
-    settings: { _column_size:100, space_between_widgets:{unit:'px',size:24} },
-    elements: [
-      styles,
-      heading('heyebrow', 'METHODOLOGY · HOW WE EARN A YES', 'ap-eyebrow', { h:'h6' }),
-      heading('hh1', 'We diagnose before you buy. And we tell you what isn&rsquo;t proven.', 'ap-h1', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('hsub', '<p>How we decide whether a robot belongs at your lab bench, and what keeps that recommendation honest.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240, _element_custom_width:{unit:'%',size:62} } }),
-      text('hnav', '<p><a href="#case01">Independence</a><a href="#case02">Experience</a><a href="#case03">How we rate</a><a href="#authority">Your consult</a><a href="#faq">FAQ</a></p>', 'ap-anchor-nav', { set:{ _animation:'fadeInUp', _animation_delay:360 } })
-    ]
-  }]
-};
-
-// ── CASE STUDY SECTION ──────────────────────────────────────────────
-const caseSection = ({i, anchor, icon, brand, locations, stat, statSuffix, statCap, h2, metrics, body, last}) => ({
-  id: P+'case'+i, elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'110',right:'40',bottom: last ? '160' : '110', left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'80', right:'32',bottom: last ? '110' : '80',  left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'56', right:'22',bottom: last ? '76'  : '56',  left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE,
-    border_border:'solid', border_width:{unit:'px',top:'1',right:'0',bottom:'0',left:'0',isLinked:false},
-    border_color:'rgba(26,26,28,0.12)',
-    _element_id: anchor, css_classes:'ap-proof'
-  },
-  elements: [{
-    id: P+'case'+i+'col', elType:'column',
-    settings: { _column_size:100, space_between_widgets:{unit:'px',size:0}, max_width:{unit:'px',size:980} },
-    elements: [
-      // header strip (icon + numbered + brand + locations)
-      text('case'+i+'head', `<p>${ICONS[icon]}<span>${brand}</span><span class="sep"></span><span>${locations}</span></p>`, 'ap-case-head', { set:{ _animation:'fadeInUp' } }),
-      // headline stat
-      heading('case'+i+'stat', stat + (statSuffix ? `<em>${statSuffix}</em>` : ''), 'ap-stat', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:100 } }),
-      // stat caption (small italic line)
-      text('case'+i+'cap', `<p>${statCap}</p>`, 'ap-stat-cap', { set:{ _animation:'fadeInUp', _animation_delay:180 } }),
-      // italic h2 narrative anchor
-      heading('case'+i+'h2', h2, 'ap-h2-italic', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:260 } }),
-      // metrics strip (3 columns)
-      ...(metrics.length ? [text('case'+i+'met', `<p>${metrics.map(m=>`<span><strong>${m.k}</strong><em>${m.v}</em></span>`).join('')}</p>`, 'ap-metrics', { set:{ _animation:'fadeInUp', _animation_delay:340 } })] : []),
-      // body paragraph
-      text('case'+i+'b', `<p>${body}</p>`, 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:420 } })
-    ]
-  }]
+// ── layout helpers ──────────────────────────────────────────────────
+const pad = (t, b) => ({
+  padding:        {unit:'px',top:String(t),right:'40',bottom:String(b),left:'40',isLinked:false},
+  padding_tablet: {unit:'px',top:String(Math.round(t*.72)),right:'32',bottom:String(Math.round(b*.72)),left:'32',isLinked:false},
+  padding_mobile: {unit:'px',top:String(Math.round(t*.52)),right:'22',bottom:String(Math.round(b*.52)),left:'22',isLinked:false} });
+const section = (id, bg, t, b, widgets, extra = {}) => ({
+  id: P+id, elType:'section', isInner:false,
+  settings: { layout:'boxed', content_width:{unit:'px',size:1320}, ...pad(t,b), background_background:'classic', background_color:bg, css_classes:'ap-proof', ...extra },
+  elements: [{ id: P+id+'col', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:24} }, elements: widgets }]
 });
+const RULE = { border_border:'solid', border_width:{unit:'px',top:'1',right:'0',bottom:'0',left:'0',isLinked:false}, border_color:'rgba(26,26,28,0.12)' };
 
-const case1 = caseSection({
-  i:1, anchor:'case01', icon:'network',
-  brand:'Independence', locations:'The recommendation, kept honest',
-  stat:'$0', statSuffix:'', statCap:'Compensation accepted from any robotic manufacturer or distributor',
-  h2:'The right robot for a lab isn’t always the most capable one. Independence is what keeps the call honest.',
-  metrics:[
-    { k:'Platforms tracked', v:'Global market' },
-    { k:'Compensation accepted', v:'None' },
-    { k:'Filter', v:'Fit, not capability' }
-  ],
-  body:'A one-bench lab and a multi-site production lab don’t need the same robot. We recommend what fits your space, your products and the jobs you need done, not the platform with the loudest demo reel. Manufacturers do not pay us to recommend them.'
-});
+// ── HOW WE RATE (address stays /proof) ──────────────────────────────
+const hero = section('hero', BONE, 200, 110, [
+  styles,
+  heading('hh1', 'How we decide where a robot belongs', 'ap-h1', { h:'h1', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
+  text('hsub', '<p>Dr. Lewis reviews each dental lab&rsquo;s own work, space and equipment before recommending a robot.</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:240 } })
+]);
+const block = (i, h, body, last) => section('blk'+i, BONE, 110, last ? 160 : 110, [
+  heading('blk'+i+'h', h, 'ap-h2-italic', { h:'h2', set:{ _animation:'fadeInUp' } }),
+  text('blk'+i+'b', '<p>' + body + '</p>', 'ap-body', { set:{ _animation:'fadeInUp', _animation_delay:120 } })
+], RULE);
+const evidence = block(1, 'Each skill is rated with its evidence', 'Every skill is rated Proven, Demonstrated, or Not yet proven. The report explains the evidence behind each rating.');
+const report   = block(2, 'What your report contains', 'A rating table, findings about doorways, power, ventilation and Wi-Fi, a shortlist of two or three robots, adapter recommendations, and a 30, 60 and 90 day plan.');
+const privacy  = block(3, 'Your lab&rsquo;s privacy', 'We ask you to keep patient information out of your intake answers and videos. We delete your video on request.', true);
 
-const case2 = caseSection({
-  i:2, anchor:'case02', icon:'bolt',
-  brand:'Experience', locations:'Four decades in prosthodontics',
-  stat:'40+', statSuffix:'', statCap:'Years in prosthodontics',
-  h2:'Four decades in prosthodontics',
-  metrics:[
-    { k:'Background', v:'Prosthodontics' },
-    { k:'Focus', v:'Dental lab bench work' },
-    { k:'Adapters', v:'Designed by Dr. Lewis' }
-  ],
-  body:'Dr. Ted Lewis, DMD, has spent more than four decades in prosthodontics. He also designs adapters that let robot hands grip real lab tools, because robot hands can’t hold dental lab instruments the way a technician does.'
-});
-
-const case3 = caseSection({
-  i:3, anchor:'case03', icon:'growth', last:true,
-  brand:'How we rate', locations:'Proven · Demonstrated · Not yet proven',
-  stat:'3', statSuffix:'', statCap:'Ratings, each with the evidence behind it',
-  h2:'Every skill gets an honest rating',
-  metrics:[],
-  body:'<strong>Proven:</strong> this robot setup has done this job repeatedly in real working conditions.<br/><strong>Demonstrated:</strong> it has been shown, but not yet proven in daily production.<br/><strong>Not yet proven:</strong> we haven’t seen good evidence yet, and we tell you so.'
-});
-
-// ── AUTHORITY · the people behind the prescription ─────────────────
-const authoritySec = {
-  id: P+'auth', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1080},
-    padding:        {unit:'px',top:'130',right:'40',bottom:'140',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'90', right:'32',bottom:'100',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'64', right:'22',bottom:'72', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE,
-    border_border:'solid', border_width:{unit:'px',top:'1',right:'0',bottom:'0',left:'0',isLinked:false},
-    border_color:'rgba(26,26,28,0.12)',
-    _element_id:'authority', css_classes:'ap-proof'
-  },
-  elements:[{
-    id: P+'authcol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:0} },
-    elements:[
-      text('authk', '<p>YOUR CONSULT</p>', 'ap-auth-eye', { set:{ _animation:'fadeInUp' } }),
-      heading('authh', 'Your consult is with a dentist, not a salesperson.', 'ap-auth-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120, _margin:{unit:'px',top:'0',right:'0',bottom:'56',left:'0',isLinked:false} } }),
-      text('authc1', "<p class=\"role\">FOUNDER</p><h3 class=\"name\">Dr. Ted Lewis<em>DMD · 40+ years in prosthodontics</em></h3><p class=\"bio\">Dr. Lewis runs the 20-minute recorded call in your BotAidRx&trade; assessment. He goes over your lab video with you, along with the jobs you want help with.</p><p class=\"creds\"><span><strong>Experience</strong><em>40+ years in prosthodontics</em></span><span><strong>Your consult</strong><em>20 minutes, recorded</em></span><span><strong>Manufacturer pay</strong><em>None accepted</em></span></p>", 'ap-auth-card', { set:{ _animation:'fadeInUp', _animation_delay:200 } })
-    ]
-  }]
-};
-
-// ── FAQ · honest answers to the five hardest questions ─────────────
-const faqRow = (i, q, ansHtml) => text('faq'+i,
-  `<details${i===1?' open':''}><summary>${q}</summary><div class="ans">${ansHtml}</div></details>`,
-  '', { set:{ _animation:'fadeInUp', _animation_delay: 60*i } });
-
-const faqSec = {
-  id: P+'faq', elType:'section', isInner:false,
-  settings:{
-    layout:'boxed', content_width:{unit:'px',size:1080},
-    padding:        {unit:'px',top:'130',right:'40',bottom:'140',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'90', right:'32',bottom:'100',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'64', right:'22',bottom:'72', left:'22',isLinked:false},
-    background_background:'classic', background_color: BONE,
-    border_border:'solid', border_width:{unit:'px',top:'1',right:'0',bottom:'0',left:'0',isLinked:false},
-    border_color:'rgba(26,26,28,0.12)',
-    _element_id:'faq', css_classes:'ap-proof'
-  },
-  elements:[{
-    id: P+'faqcol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:0} },
-    elements:[
-      text('faqk', '<p>WHAT WE GET ASKED</p>', 'ap-auth-eye', { set:{ _animation:'fadeInUp' } }),
-      heading('faqh', 'The questions every operator asks before they sign.', 'ap-auth-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120, _margin:{unit:'px',top:'0',right:'0',bottom:'48',left:'0',isLinked:false} } }),
-      {
-        id: P+'faqwrap', elType:'widget', widgetType:'text-editor',
-        settings: { _css_classes:'ap-faq', editor: [
-          "<details open><summary>Where are the case studies?</summary><div class=\"ans\"><p>We don&rsquo;t publish made-up case studies or stock-photo testimonials. What you get is a rating for each skill with the evidence behind it, including the skills that aren&rsquo;t proven yet.</p></div></details>",
-          "<details><summary>Why a lease instead of selling us the hardware?</summary><div class=\"ans\"><p>Robots are changing quickly. A lease that renews annually means you aren&rsquo;t tied to a machine you bought outright.</p></div></details>",
-          "<details><summary>What if a better robot comes out mid-contract?</summary><div class=\"ans\"><p>The contract renews annually, so that&rsquo;s the point to look again at what fits your lab.</p></div></details>",
-          "<details><summary>Do you advise on surgical or clinical robots?</summary><div class=\"ans\"><p>No. BotAidRx focuses on dental lab work. It does not advise on surgical or clinical robotics.</p></div></details>",
-          "<details><summary>Who is responsible for the finished appliance?</summary><div class=\"ans\"><p>Final responsibility for the appliance rests with the treating dentist, not Apical or the laboratory.</p></div></details>"
-        ].join('') }
-      }
-    ]
-  }]
-};
-
-// ── CTA (dark) ─────────────────────────────────────────────────────
-const ctaSec = {
-  id: P+'cta', elType:'section', isInner:false,
-  settings: {
-    layout:'boxed', content_width:{unit:'px',size:1320},
-    padding:        {unit:'px',top:'180',right:'40',bottom:'180',left:'40',isLinked:false},
-    padding_tablet: {unit:'px',top:'130',right:'32',bottom:'130',left:'32',isLinked:false},
-    padding_mobile: {unit:'px',top:'96', right:'22',bottom:'96', left:'22',isLinked:false},
-    background_background:'classic', background_color: INK, css_classes:'ap-proof'
-  },
-  elements: [{
-    id: P+'ctacol', elType:'column', settings:{ _column_size:100, space_between_widgets:{unit:'px',size:32} },
-    elements: [
-      heading('ctak', 'NEXT', 'ap-cta-eye', { h:'h6', set:{ _animation:'fadeInUp' } }),
-      heading('ctah', 'See what fits your lab.', 'ap-cta-h', { h:'h2', set:{ _animation:'fadeInUp', _animation_delay:120 } }),
-      text('ctab', '<p>Start with a BotAidRx assessment, or book a 30-minute call with your lab lead and whoever signs off on budget.</p>', 'ap-body-dark', { set:{ _animation:'fadeInUp', _animation_delay:240 } }),
-      { id: P+'ctabtn', elType:'widget', widgetType:'button',
-        settings:{ text:'Book a demo', link:{url:'/#sec07cta'},
-                   background_color:ACC, button_text_color:BONE, hover_background_color:BONE, hover_color:INK,
-                   border_radius:{unit:'px',top:'0',right:'0',bottom:'0',left:'0',isLinked:true},
-                   text_padding:{unit:'px',top:'20',right:'32',bottom:'20',left:'32',isLinked:false},
-                   selected_icon:{value:'fas fa-arrow-right',library:'fa-solid'}, icon_align:'right',
-                   _animation:'fadeInUp', _animation_delay:360 } }
-    ]
-  }]
-};
-
-// ── FOOTER ──────────────────────────────────────────────────────────
-// footer imported from sections/08-footer.json (shared cross-page primitive)
-
-// also update hero anchor nav to surface new sections
-hero.elements[0].elements[4].settings.editor =
-  '<p><a href="#case01">Independence</a><a href="#case02">Experience</a><a href="#case03">How we rate</a><a href="#authority">Your consult</a><a href="#faq">FAQ</a></p>';
-
-// ── ASSEMBLE ────────────────────────────────────────────────────────
-const data = [nav, hero, case1, case2, case3, authoritySec, faqSec, ctaSec, footer];
+const data = [nav, hero, evidence, report, privacy, footer];
 writeFileSync(resolve(here, 'proof.json'), JSON.stringify(data));
 console.log('proof →', JSON.stringify(data).length, 'bytes');

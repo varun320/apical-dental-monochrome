@@ -1,0 +1,65 @@
+{
+  "id": "sec05ratings",
+  "elType": "section",
+  "isInner": false,
+  "settings": {
+    "layout": "boxed",
+    "content_width": {
+      "unit": "px",
+      "size": 1320
+    },
+    "gap": "extended",
+    "padding": {
+      "unit": "px",
+      "top": "70",
+      "right": "40",
+      "bottom": "140",
+      "left": "40",
+      "isLinked": false
+    },
+    "padding_tablet": {
+      "unit": "px",
+      "top": "49",
+      "right": "32",
+      "bottom": "98",
+      "left": "32",
+      "isLinked": false
+    },
+    "padding_mobile": {
+      "unit": "px",
+      "top": "35",
+      "right": "22",
+      "bottom": "70",
+      "left": "22",
+      "isLinked": false
+    },
+    "background_background": "classic",
+    "background_color": "#F3EEE5"
+  },
+  "elements": [
+    {
+      "id": "col05r",
+      "elType": "column",
+      "settings": {
+        "_column_size": 100,
+        "_inline_size_tablet": 100,
+        "space_between_widgets": {
+          "unit": "px",
+          "size": 28
+        }
+      },
+      "elements": [
+        {
+          "id": "w05r01",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+            "html": "<div class=\"ap-three\"><div class=\"it\"><p class=\"t\">Proven</p><p class=\"b\">This robot setup has done this job repeatedly in real working conditions.</p></div><div class=\"it\"><p class=\"t\">Demonstrated</p><p class=\"b\">It has been shown, but not yet proven in daily production.</p></div><div class=\"it\"><p class=\"t\">Not yet proven</p><p class=\"b\">We haven&rsquo;t seen good evidence yet, and we tell you so.</p></div></div>",
+            "_animation": "fadeInUp",
+            "_animation_delay": 200
+          }
+        }
+      ]
+    }
+  ]
+}
